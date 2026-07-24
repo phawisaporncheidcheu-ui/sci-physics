@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Will You Be My Valentine? :3</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Will You Be My Valentine? ♥️</title>
 
 <style>
     * {
@@ -19,13 +19,11 @@
         overflow: hidden;
     }
 
-    /* White Card */
     .card {
         width: 90%;
         max-width: 520px;
         min-height: 600px;
         padding: 50px 30px;
-
         background: white;
         border-radius: 35px;
 
@@ -41,21 +39,17 @@
             rgba(0, 0, 0, 0.12);
     }
 
-    /* Dog and Heart */
-    .cute-icon {
+    .icon {
         font-size: 70px;
         margin-bottom: 20px;
-        letter-spacing: 8px;
     }
 
-    /* Main Title */
     h1 {
         color: #ff6f91;
         font-size: 30px;
         margin: 10px 0 20px;
     }
 
-    /* Love Message */
     .message {
         color: #444;
         font-size: 19px;
@@ -63,7 +57,6 @@
         margin-bottom: 30px;
     }
 
-    /* Buttons */
     .buttons {
         display: flex;
         justify-content: center;
@@ -80,10 +73,9 @@
         font-size: 18px;
         font-weight: bold;
         cursor: pointer;
-        transition: all 0.3s ease;
+        transition: 0.3s ease;
     }
 
-    /* YES Button */
     #yes {
         background: #ff6f91;
         color: white;
@@ -93,7 +85,6 @@
         transform: scale(1.08);
     }
 
-    /* NO Button */
     #no {
         background: #eeeeee;
         color: #555;
@@ -108,13 +99,6 @@
         display: none;
     }
 
-    /* Success Icon */
-    .success-icon {
-        font-size: 80px;
-        margin-bottom: 20px;
-    }
-
-    /* Success Message */
     .success-message {
         color: #444;
         font-size: 20px;
@@ -122,7 +106,6 @@
         margin-bottom: 20px;
     }
 
-    /* Time Box */
     .time-box {
         background: #fff0f4;
         padding: 15px 20px;
@@ -130,7 +113,6 @@
         color: #555;
         font-size: 16px;
         line-height: 1.7;
-        margin-top: 10px;
     }
 
     /* Floating Hearts */
@@ -157,39 +139,30 @@
 </style>
 
 </head><body><!-- QUESTION PAGE -->
+
 <div class="card" id="question">
 
-    <!-- Dog and Heart -->
-    <div class="cute-icon">
+    <div class="icon">
         ♥️🐶
     </div>
 
-    <!-- Main Title -->
     <h1>
         Will You Be My Valentine? :3
     </h1>
 
-    <!-- Love Message -->
     <div class="message">
         เค้ารักเธอนะ<br>
         ดีใจที่มีเธออยู่ด้วยกัน<br>
-        อยากมีเธอตลอดไปเลย 🩷
+        อยากมีเธอตลอดไปเลย ♥️
     </div>
 
-    <!-- Buttons -->
     <div class="buttons">
 
-        <button
-            id="yes"
-            onclick="sayYes()"
-        >
+        <button id="yes">
             YES ♥️
         </button>
 
-        <button
-            id="no"
-            onclick="sayNo()"
-        >
+        <button id="no">
             NO
         </button>
 
@@ -199,25 +172,22 @@
 
 
 <!-- SUCCESS PAGE -->
+
 <div class="card" id="success">
 
-    <!-- Dog and Heart -->
-    <div class="success-icon">
+    <div class="icon">
         ♥️🐶
     </div>
 
-    <!-- Success Title -->
     <h1>
         You're My Valentine! ♥️
     </h1>
 
-    <!-- Success Message -->
     <div class="success-message">
         ขอบคุณที่ตกลงเป็นแฟนเค้านะ<br>
-        อยู่ด้วยกันตลอดไปเลยนะที่รัก 👉🏻🐽👈🏻
+        อยู่ด้วยกันตลอดไปเลยนะที่รัก 🐶♥️
     </div>
 
-    <!-- Time Box -->
     <div class="time-box">
         ♥️ We became a couple on:<br>
         <strong id="startDate"></strong>
@@ -229,7 +199,7 @@
 <script>
 
     /* =========================
-       NO BUTTON TEXTS
+       VARIABLES
     ========================= */
 
     let noCount = 0;
@@ -250,17 +220,201 @@
 
 
     /* =========================
-       WHEN NO IS CLICKED
+       GET BUTTONS
     ========================= */
 
-    function sayNo() {
+    const yesButton =
+        document.getElementById("yes");
 
-        noCount++;
+    const noButton =
+        document.getElementById("no");
 
-        // Change NO button text
-        const noButton =
-            document.getElementById("no");
 
-        if (noCount < noTexts.length) {
+    /* =========================
+       NO BUTTON
+    ========================= */
 
-            noButton.i
+    noButton.addEventListener(
+        "click",
+        function () {
+
+            noCount++;
+
+            /* Change NO text */
+
+            if (noCount < noTexts.length) {
+
+                noButton.innerText =
+                    noTexts[noCount];
+
+            }
+
+
+            /* Make YES bigger */
+
+            const newFontSize =
+                18 + (noCount * 3);
+
+            const newPadding =
+                14 + (noCount * 2);
+
+
+            yesButton.style.fontSize =
+                newFontSize + "px";
+
+
+            yesButton.style.padding =
+                newPadding + "px " +
+                (newPadding * 2) + "px";
+
+
+            /* Change YES text */
+
+            if (noCount >= 10) {
+
+                yesButton.innerText =
+                    "YES PLEASE ♥️";
+
+            }
+
+        }
+    );
+
+
+    /* =========================
+       YES BUTTON
+    ========================= */
+
+    yesButton.addEventListener(
+        "click",
+        function () {
+
+            /* Get current date */
+
+            const now =
+                new Date();
+
+
+            /* Hide question */
+
+            document.getElementById(
+                "question"
+            ).style.display = "none";
+
+
+            /* Show success */
+
+            document.getElementById(
+                "success"
+            ).style.display = "flex";
+
+
+            /* Show date */
+
+            showDate(now);
+
+
+            /* Create hearts */
+
+            createHearts();
+
+        }
+    );
+
+
+    /* =========================
+       SHOW DATE
+    ========================= */
+
+    function showDate(date) {
+
+        const day =
+            String(
+                date.getDate()
+            ).padStart(2, "0");
+
+
+        const month =
+            String(
+                date.getMonth() + 1
+            ).padStart(2, "0");
+
+
+        const year =
+            date.getFullYear();
+
+
+        const hours =
+            String(
+                date.getHours()
+            ).padStart(2, "0");
+
+
+        const minutes =
+            String(
+                date.getMinutes()
+            ).padStart(2, "0");
+
+
+        const seconds =
+            String(
+                date.getSeconds()
+            ).padStart(2, "0");
+
+
+        document.getElementById(
+            "startDate"
+        ).innerText =
+            `${day}/${month}/${year} at ${hours}:${minutes}:${seconds}`;
+
+    }
+
+
+    /* =========================
+       FLOATING HEARTS
+    ========================= */
+
+    function createHearts() {
+
+        for (
+            let i = 0;
+            i < 40;
+            i++
+        ) {
+
+            const heart =
+                document.createElement(
+                    "div"
+                );
+
+
+            heart.className =
+                "heart";
+
+
+            heart.innerText =
+                "♥️";
+
+
+            heart.style.left =
+                Math.random() * 100 +
+                "vw";
+
+
+            heart.style.animationDelay =
+                Math.random() * 3 +
+                "s";
+
+
+            document.body.appendChild(
+                heart
+            );
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>
