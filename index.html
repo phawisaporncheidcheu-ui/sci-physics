@@ -1,7 +1,8 @@
 <!DOCTYPE html><html lang="th">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Will You Be My Valentine? ♥️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Will You Be My Valentine? <3</title>
 
 <style>
     * {
@@ -37,12 +38,18 @@
         box-shadow:
             0 15px 40px
             rgba(0, 0, 0, 0.12);
-    }
-
-    .icon {
-        font-size: 70px;
-        margin-bottom: 20px;
-    }
+    
+    ‎}
+‎
+‎.main-image {
+‎    width: 230px;
+‎    height: 230px;
+‎
+‎    object-fit: contain;
+‎
+‎    margin-bottom: 20px;
+‎}
+‎
 
     h1 {
         color: #ff6f91;
@@ -138,13 +145,21 @@
     }
 </style>
 
-</head><body><!-- QUESTION PAGE -->
-
-<div class="card" id="question">
-
-    <div class="icon">
-        ♥️🐶
-    </div>
+‎<!-- QUESTION PAGE -->
+‎
+‎<div
+‎    class="card"
+‎    id="question"
+‎>
+‎
+‎    <!-- รูปหัวใจ = YES -->
+‎
+‎    <img
+‎        id="mainImage"
+‎        class="main-image"
+‎        src="6fe0d6dff44f0a973cd7f2ab0b761ff1.gif"
+‎        alt="Valentine Image"
+‎    >
 
     <h1>
         Will You Be My Valentine? :3
@@ -173,11 +188,12 @@
 
 <!-- SUCCESS PAGE -->
 
-<div class="card" id="success">
-
-    <div class="icon">
-        ♥️🐶
-    </div>
+    <img
+‎        id="mainImage"
+‎        class="main-image"
+‎        src="6fe0d6dff44f0a973cd7f2ab0b761ff1.gif"
+‎        alt="Valentine Image"
+‎    >
 
     <h1>
         You're My Valentine! ♥️
@@ -208,16 +224,16 @@
 
     const noTexts = [
         "NO",
-        "Are you sure?",
-        "Really?",
-        "Think again!",
-        "Are you REALLY sure?",
-        "Please? 🥺",
-        "Don't do this to me 😭",
-        "You're so mean :(",
-        "Just say YES! ♥️",
-        "One more chance? 🥺",
-        "Please be my Valentine! ♥️"
+        "แน่ใจรึ",
+        "จริงอะ",
+        "คิดอีกที",
+        "ให้โอกาส",
+        "แหนะ",
+        "อย่าทำอย่างงี้",
+        "ใจร้าย",
+        "กดเยส",
+        "เถอะหน่า",
+        "เป้นแฟนเค้าเถอะ"
     ];
 
 
@@ -236,50 +252,68 @@
        NO BUTTON
     ========================= */
 
-    noButton.addEventListener(
-        "click",
-        function () {
-
-            noCount++;
-
-            /* Change NO text */
-
-            if (noCount < noTexts.length) {
-
-                noButton.innerText =
-                    noTexts[noCount];
-
-            }
-
-
-            /* Make YES bigger */
-
-            const newFontSize =
-                18 + (noCount * 3);
-
-            const newPadding =
-                14 + (noCount * 2);
-
-
-            yesButton.style.fontSize =
-                newFontSize + "px";
-
-
-            yesButton.style.padding =
-                newPadding + "px " +
-                (newPadding * 2) + "px";
-
-
-            /* Change YES text */
-
-            if (noCount >= 10) {
-
-                yesButton.innerText =
-                    "YES PLEASE ♥️";
-
-            }
-
-        }
+    ‎/* กด NO */
+‎
+‎function sayNo() {
+‎
+‎
+‎    noCount++;
+‎
+‎
+‎    /* เปลี่ยนเป็นรูปร้องไห้ */
+‎
+‎    document.getElementById(
+‎        "mainImage"
+‎    ).src = "31626aaa57b1bc1152dab987dc219a37.gif";
+‎
+‎
+‎    /* เปลี่ยนคำบนปุ่ม */
+‎
+‎    const noButton =
+‎        document.getElementById("no");
+‎
+‎
+‎    if (
+‎        noCount <
+‎        noTexts.length
+‎    ) {
+‎
+‎        noButton.innerText =
+‎            noTexts[noCount];
+‎
+‎    }
+‎
+‎
+‎    /* ทำให้ปุ่ม YES ใหญ่ขึ้น */
+‎
+‎    const yesButton =
+‎        document.getElementById("yes");
+‎
+‎
+‎    const newFontSize =
+‎        18 + (noCount * 3);
+‎
+‎
+‎    const newPadding =
+‎        14 + (noCount * 2);
+‎
+‎
+‎    yesButton.style.fontSize =
+‎        newFontSize + "px";
+‎
+‎
+‎    yesButton.style.padding =
+‎        newPadding + "px " +
+‎        (newPadding * 2) + "px";
+‎
+‎
+‎    if (noCount >= 10) {
+‎
+‎        yesButton.innerText =
+‎            "YES PLEASE 💗";
+‎
+‎    }
+‎
     );
 
 
