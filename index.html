@@ -1,36 +1,64 @@
-<!DOCTYPE html><html lang="th">
+<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Will You Be My Valentine? <3</title>
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Will You Be My Valentine? <3</title>
+
 
 <style>
+
     * {
         box-sizing: border-box;
     }
 
+
     body {
         margin: 0;
         min-height: 100vh;
+
         display: flex;
         justify-content: center;
         align-items: center;
+
         font-family: Arial, sans-serif;
-        background: linear-gradient(135deg, #ffd6e7, #fff0f5);
+
+        background:
+            linear-gradient(
+                135deg,
+                #ffd6e7,
+                #fff0f5
+            );
+
         overflow: hidden;
     }
 
+
+    /* =========================
+       CARD
+    ========================= */
+
     .card {
+
         width: 90%;
         max-width: 520px;
+
         min-height: 600px;
+
         padding: 50px 30px;
+
         background: white;
+
         border-radius: 35px;
 
         display: flex;
+
         flex-direction: column;
+
         justify-content: center;
+
         align-items: center;
 
         text-align: center;
@@ -39,358 +67,184 @@
             0 15px 40px
             rgba(0, 0, 0, 0.12);
 
+    }
+
+
+    /* =========================
+       IMAGE
+    ========================= */
+
+    .main-image {
+
+        width: 230px;
+
+        height: 230px;
+
+        object-fit: contain;
+
+        margin-bottom: 20px;
+
+    }
+
+
+    /* =========================
+       TITLE
+    ========================= */
 
     h1 {
+
         color: #ff6f91;
+
         font-size: 30px;
-        margin: 10px 0 20px;
+
+        margin:
+            10px 0 20px;
+
     }
+
+
+    /* =========================
+       MESSAGE
+    ========================= */
 
     .message {
+
         color: #444;
+
         font-size: 19px;
+
         line-height: 1.8;
+
         margin-bottom: 30px;
+
     }
+
+
+    /* =========================
+       BUTTONS
+    ========================= */
 
     .buttons {
+
         display: flex;
+
         justify-content: center;
+
         align-items: center;
+
         gap: 15px;
+
         width: 100%;
+
         min-height: 100px;
+
     }
+
 
     button {
+
         border: none;
+
         border-radius: 50px;
+
         padding: 14px 28px;
+
         font-size: 18px;
+
         font-weight: bold;
+
         cursor: pointer;
-        transition: 0.3s ease;
+
+        transition:
+            0.3s ease;
+
     }
+
+
+    /* YES */
 
     #yes {
-        background: #ff6f91;
+
+        background:
+            #ff6f91;
+
         color: white;
+
     }
+
 
     #yes:hover {
-        transform: scale(1.08);
+
+        transform:
+            scale(1.08);
+
     }
+
+
+    /* NO */
 
     #no {
-        background: #eeeeee;
+
+        background:
+            #eeeeee;
+
         color: #555;
+
     }
+
 
     #no:hover {
-        background: #dddddd;
+
+        background:
+            #dddddd;
+
     }
 
-    /* Success Page */
+
+    /* =========================
+       SUCCESS PAGE
+    ========================= */
+
     #success {
+
         display: none;
+
     }
+
 
     .success-message {
+
         color: #444;
+
         font-size: 20px;
+
         line-height: 1.8;
+
         margin-bottom: 20px;
+
     }
+
+
+    /* =========================
+       TIME BOX
+    ========================= */
 
     .time-box {
-        background: #fff0f4;
-        padding: 15px 20px;
-        border-radius: 20px;
+
+        background:
+            #fff0f4;
+
+        padding:
+            15px 20px;
+
+        border-radius:
+            20px;
+
         color: #555;
+
         font-size: 16px;
+
         line-height: 1.7;
-    }
-
-    /* Floating Hearts */
-    .heart {
-        position: fixed;
-        bottom: -30px;
-        font-size: 25px;
-        pointer-events: none;
-        animation: floatUp 4s linear forwards;
-        z-index: 999;
-    }
-
-    @keyframes floatUp {
-        0% {
-            transform: translateY(0) rotate(0deg);
-            opacity: 1;
-        }
-
-        100% {
-            transform: translateY(-110vh) rotate(360deg);
-            opacity: 0;
-        }
-    }
-</style>
-
-‎<!-- QUESTION PAGE -->
-‎
-‎<div
-‎    class="card"
-‎    id="question"
-‎>
-‎
-‎    <!-- รูปหัวใจ = YES -->
-‎
-‎    <img
-‎        id="mainImage"
-‎        class="main-image"
-‎        src="6fe0d6dff44f0a973cd7f2ab0b761ff1.gif"
-‎        alt="Valentine Image"
-‎    >
-
-    <h1>
-        Will You Be My Valentine? :3
-    </h1>
-
-    <div class="message">
-        เค้ารักเธอนะ<br>
-        ดีใจที่มีเธออยู่ด้วยกัน<br>
-        อยากมีเธอตลอดไปเลย ♥️
-    </div>
-
-    <div class="buttons">
-
-        <button id="yes">
-            YES ♥️
-        </button>
-
-        <button id="no">
-            NO
-        </button>
-
-    </div>
-
-</div>
-
-
-<!-- SUCCESS PAGE -->
-
-    <img
-‎        id="mainImage"
-‎        class="main-image"
-‎        src="6fe0d6dff44f0a973cd7f2ab0b761ff1.gif"
-‎        alt="Valentine Image"
-‎    >
-
-    <h1>
-        You're My Valentine! ♥️
-    </h1>
-
-    <div class="success-message">
-        ขอบคุณที่ตกลงเป็นแฟนเค้านะ<br>
-        อยู่ด้วยกันตลอดไปเลยนะที่รัก 👉🏻🐽👈🏻
-        เค้าสัญญาจะไม่ดื้อ ◌ิ ◌ิ
-        จาดูแลเธอให้ดีที่สู้ด ด ด
-    </div>
-
-    <div class="time-box">
-        ♡ เบบิเป็นแฟนเค้าแล้วนะ:<br>
-        <strong id="startDate"></strong>
-    </div>
-
-</div>
-
-
-<script>
-
-    /* =========================
-       VARIABLES
-    ========================= */
-
-    let noCount = 0;
-
-    const noTexts = [
-        "NO",
-        "แน่ใจรึ",
-        "จริงอะ",
-        "คิดอีกที",
-        "ให้โอกาส",
-        "แหนะ",
-        "อย่าทำอย่างงี้",
-        "ใจร้าย",
-        "กดเยส",
-        "เถอะหน่า",
-        "เป้นแฟนเค้าเถอะ"
-    ];
-
-
-    /* =========================
-       GET BUTTONS
-    ========================= */
-
-    const yesButton =
-        document.getElementById("yes");
-
-    const noButton =
-        document.getElementById("no");
-
-
-    /* =========================
-       NO BUTTON
-    ========================= */
-
-    ‎/* กด NO */
-‎
-‎function sayNo() {
-‎
-‎
-‎    noCount++;
-‎
-‎
-‎    /* เปลี่ยนเป็นรูปร้องไห้ */
-‎
-‎    document.getElementById(
-‎        "mainImage"
-‎    ).src = "31626aaa57b1bc1152dab987dc219a37.gif";
-‎
-‎
-‎    /* เปลี่ยนคำบนปุ่ม */
-‎
-‎    const noButton =
-‎        document.getElementById("no");
-‎
-‎
-‎    if (
-‎        noCount <
-‎        noTexts.length
-‎    ) {
-‎
-‎        noButton.innerText =
-‎            noTexts[noCount];
-‎
-‎    }
-‎
-‎
-‎    /* ทำให้ปุ่ม YES ใหญ่ขึ้น */
-‎
-‎    const yesButton =
-‎        document.getElementById("yes");
-‎
-‎
-‎    const newFontSize =
-‎        18 + (noCount * 3);
-‎
-‎
-‎    const newPadding =
-‎        14 + (noCount * 2);
-‎
-‎
-‎    yesButton.style.fontSize =
-‎        newFontSize + "px";
-‎
-‎
-‎    yesButton.style.padding =
-‎        newPadding + "px " +
-‎        (newPadding * 2) + "px";
-‎
-‎
-‎    if (noCount >= 10) {
-‎
-‎        yesButton.innerText =
-‎            "YES PLEASE 💗";
-‎
-‎    }
-‎
-    );
-
-
-    /* =========================
-       YES BUTTON
-    ========================= */
-
-    yesButton.addEventListener(
-        "click",
-        function () {
-
-            /* Get current date */
-
-            const now =
-                new Date();
-
-
-            /* Hide question */
-
-            document.getElementById(
-                "question"
-            ).style.display = "none";
-
-
-            /* Show success */
-
-            document.getElementById(
-                "success"
-            ).style.display = "flex";
-
-
-            /* Show date */
-
-            showDate(now);
-
-
-            /* Create hearts */
-
-            createHearts();
-
-        }
-    );
-
-
-    /* =========================
-       SHOW DATE
-    ========================= */
-
-    function showDate(date) {
-
-        const day =
-            String(
-                date.getDate()
-            ).padStart(2, "0");
-
-
-        const month =
-            String(
-                date.getMonth() + 1
-            ).padStart(2, "0");
-
-
-        const year =
-            date.getFullYear();
-
-
-        const hours =
-            String(
-                date.getHours()
-            ).padStart(2, "0");
-
-
-        const minutes =
-            String(
-                date.getMinutes()
-            ).padStart(2, "0");
-
-
-        const seconds =
-            String(
-                date.getSeconds()
-            ).padStart(2, "0");
-
-
-        document.getElementById(
-            "startDate"
-        ).innerText =
-            `${day}/${month}/${year} at ${hours}:${minutes}:${seconds}`;
 
     }
 
@@ -399,47 +253,524 @@
        FLOATING HEARTS
     ========================= */
 
-    function createHearts() {
+    .heart {
 
-        for (
-            let i = 0;
-            i < 40;
-            i++
-        ) {
+        position: fixed;
 
-            const heart =
-                document.createElement(
-                    "div"
-                );
+        bottom: -30px;
 
+        font-size: 25px;
 
-            heart.className =
-                "heart";
+        pointer-events: none;
 
+        animation:
+            floatUp
+            4s
+            linear
+            forwards;
 
-            heart.innerText =
-                "♥️";
+        z-index: 999;
 
-
-            heart.style.left =
-                Math.random() * 100 +
-                "vw";
+    }
 
 
-            heart.style.animationDelay =
-                Math.random() * 3 +
-                "s";
+    @keyframes floatUp {
+
+        0% {
+
+            transform:
+                translateY(0)
+                rotate(0deg);
+
+            opacity: 1;
+
+        }
 
 
-            document.body.appendChild(
-                heart
-            );
+        100% {
+
+            transform:
+                translateY(-110vh)
+                rotate(360deg);
+
+            opacity: 0;
 
         }
 
     }
 
+</style>
+
+</head><body><!-- =========================
+     QUESTION PAGE
+========================== -->
+
+
+<div
+    class="card"
+    id="question"
+>
+
+
+    <!-- รูปหัวใจ = YES -->
+
+
+    <img
+        id="mainImage"
+        class="main-image"
+        src="6fe0d6dff44f0a973cd7f2ab0b761ff1.gif"
+        alt="Valentine Image"
+    >
+
+
+    <h1>
+
+        Will You Be My Valentine? :3
+
+    </h1>
+
+
+    <div class="message">
+
+        เค้ารักเธอนะ<br>
+
+        ดีใจที่มีเธออยู่ด้วยกัน<br>
+
+        อยากมีเธอตลอดไปเลย ♥️
+
+    </div>
+
+
+    <div class="buttons">
+
+
+        <button id="yes">
+
+            YES ♥️
+
+        </button>
+
+
+        <button id="no">
+
+            NO
+
+        </button>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- =========================
+     SUCCESS PAGE
+========================== -->
+
+
+<div
+    class="card"
+    id="success"
+>
+
+
+    <img
+        id="successImage"
+        class="main-image"
+        src="6fe0d6dff44f0a973cd7f2ab0b761ff1.gif"
+        alt="Valentine Image"
+    >
+
+
+    <h1>
+
+        You're My Valentine! ♥️
+
+    </h1>
+
+
+    <div class="success-message">
+
+        ขอบคุณที่ตกลงเป็นแฟนเค้านะ<br>
+
+        อยู่ด้วยกันตลอดไปเลยนะที่รัก 👉🏻🐽👈🏻<br>
+
+        เค้าสัญญาจะไม่ดื้อ ◌ิ ◌ิ<br>
+
+        จะดูแลเธอให้ดีที่สุด
+
+    </div>
+
+
+    <div class="time-box">
+
+        ♡ เบบิเป็นแฟนเค้าแล้วนะ:<br>
+
+        <strong id="startDate"></strong>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+    /* =========================
+       VARIABLES
+    ========================= */
+
+
+    let noCount = 0;
+
+
+    const noTexts = [
+
+        "NO",
+
+        "แน่ใจรึ",
+
+        "จริงอะ",
+
+        "คิดอีกที",
+
+        "ให้โอกาส",
+
+        "แหนะ",
+
+        "อย่าทำอย่างงี้",
+
+        "ใจร้าย",
+
+        "กดเยส",
+
+        "เถอะหน่า",
+
+        "เป็นแฟนเค้าเถอะ"
+
+    ];
+
+
+    /* =========================
+       GET ELEMENTS
+    ========================= */
+
+
+    const yesButton =
+
+        document.getElementById(
+            "yes"
+        );
+
+
+    const noButton =
+
+        document.getElementById(
+            "no"
+        );
+
+
+    const mainImage =
+
+        document.getElementById(
+            "mainImage"
+        );
+
+
+    const questionPage =
+
+        document.getElementById(
+            "question"
+        );
+
+
+    const successPage =
+
+        document.getElementById(
+            "success"
+        );
+
+
+    /* =========================
+       NO BUTTON
+    ========================= */
+
+
+    noButton.addEventListener(
+
+        "click",
+
+        function () {
+
+
+            noCount++;
+
+
+            /* เปลี่ยนเป็นรูปเศร้า */
+
+
+            mainImage.src =
+
+                "31626aaa57b1bc1152dab987dc219a37.gif";
+
+
+            /* เปลี่ยนข้อความปุ่ม */
+
+
+            if (
+                noCount <
+                noTexts.length
+            ) {
+
+                noButton.innerText =
+
+                    noTexts[noCount];
+
+            }
+
+
+            /* ทำให้ YES ใหญ่ขึ้น */
+
+
+            const newFontSize =
+
+                18 +
+                (noCount * 3);
+
+
+            const newPadding =
+
+                14 +
+                (noCount * 2);
+
+
+            yesButton.style.fontSize =
+
+                newFontSize +
+                "px";
+
+
+            yesButton.style.padding =
+
+                newPadding +
+                "px " +
+                (newPadding * 2) +
+                "px";
+
+
+            /* เปลี่ยนข้อความ YES */
+
+
+            if (
+                noCount >= 10
+            ) {
+
+                yesButton.innerText =
+
+                    "YES PLEASE 💗";
+
+            }
+
+
+        }
+
+    );
+
+
+    /* =========================
+       YES BUTTON
+    ========================= */
+
+
+    yesButton.addEventListener(
+
+        "click",
+
+        function () {
+
+
+            /* เวลาปัจจุบัน */
+
+
+            const now =
+
+                new Date();
+
+
+            /* ซ่อนหน้า Question */
+
+
+            questionPage.style.display =
+
+                "none";
+
+
+            /* แสดงหน้า Success */
+
+
+            successPage.style.display =
+
+                "flex";
+
+
+            /* แสดงวันที่ */
+
+
+            showDate(now);
+
+
+            /* สร้างหัวใจ */
+
+
+            createHearts();
+
+
+        }
+
+    );
+
+
+    /* =========================
+       SHOW DATE
+    ========================= */
+
+
+    function showDate(date) {
+
+
+        const day =
+
+            String(
+                date.getDate()
+            ).padStart(
+                2,
+                "0"
+            );
+
+
+        const month =
+
+            String(
+                date.getMonth() + 1
+            ).padStart(
+                2,
+                "0"
+            );
+
+
+        const year =
+
+            date.getFullYear();
+
+
+        const hours =
+
+            String(
+                date.getHours()
+            ).padStart(
+                2,
+                "0"
+            );
+
+
+        const minutes =
+
+            String(
+                date.getMinutes()
+            ).padStart(
+                2,
+                "0"
+            );
+
+
+        const seconds =
+
+            String(
+                date.getSeconds()
+            ).padStart(
+                2,
+                "0"
+            );
+
+
+        document.getElementById(
+
+            "startDate"
+
+        ).innerText =
+
+            `${day}/${month}/${year} at ${hours}:${minutes}:${seconds}`;
+
+
+    }
+
+
+    /* =========================
+       FLOATING HEARTS
+    ========================= */
+
+
+    function createHearts() {
+
+
+        for (
+
+            let i = 0;
+
+            i < 40;
+
+            i++
+
+        ) {
+
+
+            const heart =
+
+                document.createElement(
+
+                    "div"
+
+                );
+
+
+            heart.className =
+
+                "heart";
+
+
+            heart.innerText =
+
+                "♥️";
+
+
+            heart.style.left =
+
+                Math.random() *
+                100 +
+                "vw";
+
+
+            heart.style.animationDelay =
+
+                Math.random() *
+                3 +
+                "s";
+
+
+            document.body.appendChild(
+
+                heart
+
+            );
+
+
+        }
+
+    }
+
+
 </script>
 
-</body>
-</html>
+</body></html>
